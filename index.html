@@ -6,169 +6,55 @@
 <title>수학 힌트 도우미</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
-
 :root {
-  --bg: #0f0f13;
-  --surface: #18181f;
-  --surface2: #22222c;
-  --border: #2e2e3d;
-  --accent: #7c6af7;
-  --accent2: #f7a26a;
-  --accent3: #6af7c2;
-  --danger: #f76a6a;
-  --text: #eeeef5;
-  --muted: #7878a0;
-  --hint1: #7c6af7;
-  --hint2: #f7a26a;
-  --hint3: #6af7c2;
+  --bg: #0f0f13; --surface: #18181f; --surface2: #22222c; --border: #2e2e3d;
+  --accent: #7c6af7; --accent2: #f7a26a; --accent3: #6af7c2; --danger: #f76a6a;
+  --text: #eeeef5; --muted: #7878a0;
+  --hint1: #7c6af7; --hint2: #f7a26a; --hint3: #6af7c2;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-
-/* ══════════════════════════
-   PAGES
-══════════════════════════ */
 .page { display: none; min-height: 100vh; flex-direction: column; }
 .page.active { display: flex; }
-
-/* ══════════════════════════
-   LOGIN PAGE
-══════════════════════════ */
-.login-page {
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  background: radial-gradient(ellipse at 30% 20%, rgba(124,106,247,0.12) 0%, transparent 60%),
-              radial-gradient(ellipse at 70% 80%, rgba(106,247,194,0.07) 0%, transparent 60%),
-              var(--bg);
-}
-.login-card {
-  width: 100%;
-  max-width: 360px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 36px 28px;
-}
-.login-logo {
-  text-align: center;
-  margin-bottom: 28px;
-}
-.login-logo .icon {
-  width: 56px; height: 56px;
-  background: var(--accent);
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem;
-  margin: 0 auto 12px;
-}
+.login-page { align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 30% 20%, rgba(124,106,247,0.12) 0%, transparent 60%), var(--bg); }
+.login-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px 28px; }
+.login-logo { text-align: center; margin-bottom: 28px; }
+.login-logo .icon { width: 56px; height: 56px; background: var(--accent); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 12px; }
 .login-logo h1 { font-size: 1.15rem; font-weight: 700; }
 .login-logo p { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-.login-tabs {
-  display: flex;
-  gap: 4px;
-  background: var(--surface2);
-  border-radius: 10px;
-  padding: 4px;
-  margin-bottom: 24px;
-}
-.login-tab {
-  flex: 1;
-  padding: 8px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font-family: 'Noto Sans KR', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.18s;
-}
+.login-tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: 10px; padding: 4px; margin-bottom: 24px; }
+.login-tab { flex: 1; padding: 8px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-family: 'Noto Sans KR', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; }
 .login-tab.active { background: var(--surface); color: var(--text); font-weight: 700; }
-
 .field { margin-bottom: 14px; }
 .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
-.field input {
-  width: 100%;
-  background: var(--surface2);
-  border: 1.5px solid var(--border);
-  border-radius: 9px;
-  padding: 11px 14px;
-  font-family: 'Noto Sans KR', sans-serif;
-  font-size: 0.9rem;
-  color: var(--text);
-  transition: border-color 0.18s;
-}
+.field input { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 9px; padding: 11px 14px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.9rem; color: var(--text); }
 .field input:focus { outline: none; border-color: var(--accent); }
 .field input::placeholder { color: var(--muted); }
-
-.btn-primary {
-  width: 100%;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 13px;
-  font-family: 'Noto Sans KR', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 4px;
-  transition: opacity 0.15s;
-}
-.btn-primary:hover { opacity: 0.88; }
+.btn-primary { width: 100%; background: var(--accent); color: white; border: none; border-radius: 10px; padding: 13px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 4px; }
 .login-hint { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.6; }
-
-/* ══════════════════════════
-   TOP BAR
-══════════════════════════ */
-.topbar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  position: sticky; top: 0; z-index: 10;
-  flex-shrink: 0;
-}
-.topbar-logo { width: 30px; height: 30px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.topbar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; flex-shrink: 0; }
+.topbar-logo { width: 30px; height: 30px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
 .topbar-title { font-size: 0.95rem; font-weight: 700; }
 .topbar-user { margin-left: auto; font-size: 0.75rem; color: var(--muted); }
-.btn-logout { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-family: 'Noto Sans KR', sans-serif; font-size: 0.72rem; padding: 4px 10px; cursor: pointer; margin-left: 10px; transition: color 0.15s; }
-.btn-logout:hover { color: var(--text); }
-
-/* ══════════════════════════
-   STUDENT APP
-══════════════════════════ */
+.btn-logout { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-family: 'Noto Sans KR', sans-serif; font-size: 0.72rem; padding: 4px 10px; cursor: pointer; margin-left: 10px; }
 .student-main { flex: 1; padding: 22px 20px; max-width: 600px; margin: 0 auto; width: 100%; }
-
-.upload-zone {
-  border: 2px dashed var(--border); border-radius: 16px; background: var(--surface);
-  padding: 30px 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
-}
-.upload-zone:hover { border-color: var(--accent); background: rgba(124,106,247,0.05); }
+.upload-zone { border: 2px dashed var(--border); border-radius: 16px; background: var(--surface); padding: 30px 20px; text-align: center; cursor: pointer; position: relative; overflow: hidden; }
+.upload-zone:hover { border-color: var(--accent); }
 .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
 .upload-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
 .upload-label { font-size: 0.92rem; font-weight: 700; margin-bottom: 5px; }
 .upload-sub { font-size: 0.76rem; color: var(--muted); }
-
 .preview-wrap { display: none; position: relative; }
 .preview-wrap img { width: 100%; border-radius: 14px; display: block; max-height: 300px; object-fit: contain; background: var(--surface2); }
 .preview-change { position: absolute; bottom: 10px; right: 10px; background: rgba(15,15,19,0.85); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 11px; font-size: 0.73rem; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
-
 .section-gap { margin-top: 14px; }
 .field-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
 .field-label b { width: 3px; height: 10px; background: var(--accent); border-radius: 2px; display: block; }
-
-textarea.memo { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 13px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.86rem; color: var(--text); resize: vertical; min-height: 65px; line-height: 1.6; transition: border-color 0.18s; }
+textarea.memo { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 13px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.86rem; color: var(--text); resize: vertical; min-height: 65px; line-height: 1.6; }
 textarea.memo::placeholder { color: var(--muted); }
 textarea.memo:focus { outline: none; border-color: var(--accent); }
-
 .level-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 7px; }
-.level-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 6px; cursor: pointer; transition: all 0.18s; text-align: center; font-family: 'Noto Sans KR', sans-serif; }
-.level-btn:hover { border-color: var(--accent); }
+.level-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 6px; cursor: pointer; text-align: center; font-family: 'Noto Sans KR', sans-serif; }
 .level-btn.active[data-level="1"] { border-color: var(--hint1); background: rgba(124,106,247,0.1); }
 .level-btn.active[data-level="2"] { border-color: var(--hint2); background: rgba(247,162,106,0.1); }
 .level-btn.active[data-level="3"] { border-color: var(--hint3); background: rgba(106,247,194,0.1); }
@@ -178,109 +64,36 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
 .level-btn[data-level="3"] .level-dot { background: var(--hint3); }
 .level-name { font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
 .level-desc { font-size: 0.65rem; color: var(--muted); line-height: 1.4; }
-
-.btn-submit { width: 100%; margin-top: 18px; background: var(--accent); color: white; border: none; border-radius: 12px; padding: 15px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: opacity 0.15s, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.btn-submit:hover { opacity: 0.88; }
-.btn-submit:active { transform: scale(0.98); }
+.btn-submit { width: 100%; margin-top: 18px; background: var(--accent); color: white; border: none; border-radius: 12px; padding: 15px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 .spinner { width: 17px; height: 17px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
 .loading .spinner { display: block; }
 .loading .btn-text { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
 .result-section { margin-top: 24px; display: none; }
-.result-section.show { display: block; animation: fadeUp 0.35s ease; }
-@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
-
+.result-section.show { display: block; }
 .result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .result-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
 .badge-1 { background: rgba(124,106,247,0.2); color: var(--hint1); border: 1px solid rgba(124,106,247,0.3); }
 .badge-2 { background: rgba(247,162,106,0.2); color: var(--hint2); border: 1px solid rgba(247,162,106,0.3); }
 .badge-3 { background: rgba(106,247,194,0.2); color: var(--hint3); border: 1px solid rgba(106,247,194,0.3); }
-
 .hint-blocks { display: flex; flex-direction: column; gap: 10px; }
-.hint-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; position: relative; overflow: hidden; animation: cardIn 0.3s ease both; }
+.hint-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; position: relative; overflow: hidden; }
 .hint-block::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
 .hint-block[data-step="1"]::before { background: var(--hint1); }
 .hint-block[data-step="2"]::before { background: var(--hint2); }
 .hint-block[data-step="3"]::before { background: var(--hint3); }
-.hint-block[data-step="4"]::before { background: var(--accent2); }
-@keyframes cardIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
 .hint-step { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
 .hint-text { font-size: 0.88rem; line-height: 1.75; color: var(--text); white-space: pre-wrap; }
-
-.btn-more { width: 100%; margin-top: 10px; background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.83rem; font-weight: 500; cursor: pointer; transition: border-color 0.18s; }
-.btn-more:hover { border-color: var(--accent); color: var(--accent); }
+.btn-more { width: 100%; margin-top: 10px; background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.83rem; font-weight: 500; cursor: pointer; }
 .btn-reset { width: 100%; margin-top: 7px; background: transparent; color: var(--muted); border: none; padding: 9px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.8rem; cursor: pointer; }
-.btn-reset:hover { color: var(--text); }
-
 .skel-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; margin-bottom: 10px; }
 .skel-line { height: 11px; background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%); background-size: 200% 100%; border-radius: 5px; margin-bottom: 7px; animation: shimmer 1.4s infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
-
-/* ══════════════════════════
-   TEACHER DASHBOARD
-══════════════════════════ */
-.dashboard-main { flex: 1; padding: 22px 20px; max-width: 900px; margin: 0 auto; width: 100%; }
-
-.dash-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
-.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
-.stat-label { font-size: 0.68rem; color: var(--muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-.stat-value { font-size: 1.7rem; font-weight: 900; line-height: 1; }
-.stat-value.c-accent { color: var(--accent); }
-.stat-value.c-accent2 { color: var(--accent2); }
-.stat-value.c-accent3 { color: var(--accent3); }
-.stat-value.c-danger { color: var(--danger); }
-
-.dash-section-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-.dash-section-title::before { content: ''; width: 3px; height: 11px; background: var(--accent); border-radius: 2px; }
-
-.student-table { width: 100%; border-collapse: collapse; }
-.student-table th { text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--border); }
-.student-table td { padding: 11px 12px; border-bottom: 1px solid rgba(46,46,61,0.5); font-size: 0.85rem; vertical-align: middle; }
-.student-table tr:last-child td { border-bottom: none; }
-.student-table tr:hover td { background: rgba(124,106,247,0.04); }
-
-.dep-bar-wrap { display: flex; align-items: center; gap: 8px; }
-.dep-bar { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; max-width: 80px; }
-.dep-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
-.dep-low { background: var(--hint3); }
-.dep-mid { background: var(--hint2); }
-.dep-high { background: var(--danger); }
-.dep-label { font-size: 0.72rem; color: var(--muted); min-width: 24px; }
-
-.activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent3); display: inline-block; margin-right: 4px; }
-.activity-dot.old { background: var(--muted); }
-
-.log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.log-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; }
-.log-thumb { width: 44px; height: 44px; border-radius: 7px; object-fit: cover; background: var(--surface2); flex-shrink: 0; }
-.log-thumb-placeholder { width: 44px; height: 44px; border-radius: 7px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
-.log-info { flex: 1; min-width: 0; }
-.log-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 3px; }
-.log-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
-.log-level { display: inline-flex; align-items: center; gap: 3px; font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 6px; }
-.log-level.lv1 { background: rgba(124,106,247,0.15); color: var(--hint1); }
-.log-level.lv2 { background: rgba(247,162,106,0.15); color: var(--hint2); }
-.log-level.lv3 { background: rgba(106,247,194,0.15); color: var(--hint3); }
-
-.empty-dash { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
-.empty-dash .ei { font-size: 2.5rem; margin-bottom: 10px; }
-
-.dash-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; overflow-x: auto; }
-
-.badge-warn { background: rgba(247,106,106,0.15); color: var(--danger); border: 1px solid rgba(247,106,106,0.25); font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
-
-@media (max-width: 500px) {
-  .dash-summary { grid-template-columns: repeat(2, 1fr); }
-  .student-table th:nth-child(4),
-  .student-table td:nth-child(4) { display: none; }
-}
 </style>
 </head>
 <body>
 
-<!-- ══ LOGIN PAGE ══ -->
 <div class="page active" id="page-login">
   <div class="login-page">
     <div class="login-card">
@@ -293,8 +106,6 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
         <button class="login-tab active" onclick="switchTab('student')">학생</button>
         <button class="login-tab" onclick="switchTab('teacher')">선생님</button>
       </div>
-
-      <!-- 학생 로그인 -->
       <div id="form-student">
         <div class="field">
           <label>이름</label>
@@ -307,21 +118,18 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
         <button class="btn-primary" onclick="studentLogin()">시작하기</button>
         <p class="login-hint">학원 코드를 모르면 선생님께 문의하세요</p>
       </div>
-
-      <!-- 선생님 로그인 -->
       <div id="form-teacher" style="display:none">
         <div class="field">
           <label>비밀번호</label>
           <input type="password" id="t-pass" placeholder="대시보드 비밀번호">
         </div>
         <button class="btn-primary" onclick="teacherLogin()">대시보드 입장</button>
-        <p class="login-hint">기본 비밀번호: <strong>math1234</strong><br>첫 접속 후 변경을 권장합니다</p>
+        <p class="login-hint">기본 비밀번호: <strong>math1234</strong></p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ STUDENT PAGE ══ -->
 <div class="page" id="page-student">
   <div class="topbar">
     <div class="topbar-logo">🧮</div>
@@ -330,7 +138,6 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
     <button class="btn-logout" onclick="logout()">로그아웃</button>
   </div>
   <div class="student-main">
-
     <div class="upload-zone" id="uploadZone">
       <input type="file" id="fileInput" accept="image/*" onchange="onFileSelected(event)">
       <span class="upload-icon">📷</span>
@@ -341,12 +148,10 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
       <img id="previewImg" src="" alt="">
       <button class="preview-change" onclick="resetImage()">↩ 다시 선택</button>
     </div>
-
     <div class="section-gap">
       <div class="field-label"><b></b>어디서 막혔나요? (선택)</div>
       <textarea class="memo" id="memo" placeholder="예) 인수분해를 어떻게 해야 할지 모르겠어요"></textarea>
     </div>
-
     <div class="section-gap">
       <div class="field-label"><b></b>힌트 강도</div>
       <div class="level-buttons">
@@ -367,12 +172,10 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
         </button>
       </div>
     </div>
-
     <button class="btn-submit" id="submitBtn" onclick="submitQuestion()">
       <div class="spinner"></div>
       <span class="btn-text">✦ 힌트 받기</span>
     </button>
-
     <div class="result-section" id="resultSection">
       <div class="result-header">
         <div class="result-badge badge-2" id="resultBadge">단계별 힌트</div>
@@ -384,56 +187,19 @@ textarea.memo:focus { outline: none; border-color: var(--accent); }
   </div>
 </div>
 
-<!-- ══ TEACHER DASHBOARD ══ -->
-<div class="page" id="page-teacher">
-  <div class="topbar">
-    <div class="topbar-logo">📊</div>
-    <div class="topbar-title">선생님 대시보드</div>
-    <div class="topbar-user">학원 코드: <strong id="t-code-display">—</strong></div>
-    <button class="btn-logout" onclick="logout()">로그아웃</button>
-  </div>
-  <div class="dashboard-main" id="dashboardMain">
-    <!-- 동적 렌더링 -->
-  </div>
-</div>
-
 <script>
-// ══════════════════════════════════════════
-//  STORAGE HELPERS  (window.storage API)
-// ══════════════════════════════════════════
-const ACADEMY_CODE = 'MATH2024'; // 학원 코드 (고정, 나중에 설정 가능)
-const TEACHER_PW = 'math1234';
+var WORKERS_URL = 'https://restless-queen-374b.yimdw0330.workers.dev';
+var ACADEMY_CODE = 'MATH2024';
+var TEACHER_PW = 'math1234';
 
-async function saveLog(entry) {
-  try {
-    const key = `logs:${Date.now()}:${currentStudent}`;
-    await window.storage.set(key, JSON.stringify(entry), true);
-  } catch(e) { console.warn('storage save failed', e); }
-}
-
-async function loadAllLogs() {
-  try {
-    const result = await window.storage.list('logs:', true);
-    if (!result || !result.keys) return [];
-    const logs = [];
-    for (const key of result.keys.slice(-200)) { // 최근 200개
-      try {
-        const r = await window.storage.get(key, true);
-        if (r) logs.push({ key, ...JSON.parse(r.value) });
-      } catch(e) {}
-    }
-    return logs.sort((a, b) => b.ts - a.ts);
-  } catch(e) { return []; }
-}
-
-// ══════════════════════════════════════════
-//  AUTH
-// ══════════════════════════════════════════
-let currentStudent = '';
-let currentRole = '';
+var currentStudent = '';
+var selectedLevel = 2;
+var imageBase64 = null;
+var imageDataUrl = null;
+var currentHintLevel = 0;
 
 function switchTab(role) {
-  document.querySelectorAll('.login-tab').forEach((t,i) => {
+  document.querySelectorAll('.login-tab').forEach(function(t, i) {
     t.classList.toggle('active', (role==='student' && i===0) || (role==='teacher' && i===1));
   });
   document.getElementById('form-student').style.display = role==='student' ? 'block' : 'none';
@@ -441,59 +207,46 @@ function switchTab(role) {
 }
 
 function studentLogin() {
-  const name = document.getElementById('s-name').value.trim();
-  const code = document.getElementById('s-code').value.trim().toUpperCase();
+  var name = document.getElementById('s-name').value.trim();
+  var code = document.getElementById('s-code').value.trim().toUpperCase();
   if (!name) { alert('이름을 입력해주세요.'); return; }
-  if (code !== ACADEMY_CODE) { alert('학원 코드가 맞지 않습니다.\n선생님에게 문의하세요.\n\n(현재 코드: MATH2024)'); return; }
+  if (code !== ACADEMY_CODE) { alert('학원 코드가 맞지 않습니다.\n현재 코드: MATH2024'); return; }
   currentStudent = name;
-  currentRole = 'student';
   document.getElementById('s-display-name').textContent = name + ' 학생';
   showPage('page-student');
 }
 
 function teacherLogin() {
-  const pw = document.getElementById('t-pass').value;
+  var pw = document.getElementById('t-pass').value;
   if (pw !== TEACHER_PW) { alert('비밀번호가 맞지 않습니다.'); return; }
-  currentRole = 'teacher';
-  document.getElementById('t-code-display').textContent = ACADEMY_CODE;
-  showPage('page-teacher');
-  renderDashboard();
+  showPage('page-student');
 }
 
 function logout() {
-  currentStudent = ''; currentRole = '';
-  imageBase64 = null; currentHintLevel = 0;
+  currentStudent = '';
+  imageBase64 = null;
   document.getElementById('s-name').value = '';
   document.getElementById('s-code').value = '';
-  document.getElementById('t-pass').value = '';
   resetAll();
   showPage('page-login');
 }
 
 function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
 }
 
-// ══════════════════════════════════════════
-//  STUDENT APP
-// ══════════════════════════════════════════
-let selectedLevel = 2;
-let imageBase64 = null;
-let imageDataUrl = null;
-let currentHintLevel = 0;
-
 function selectLevel(n) {
   selectedLevel = n;
-  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.level-btn[data-level="${n}"]`).classList.add('active');
+  document.querySelectorAll('.level-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelector('.level-btn[data-level="' + n + '"]').classList.add('active');
 }
 
 function onFileSelected(e) {
-  const file = e.target.files[0];
+  var file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
+  var reader = new FileReader();
+  reader.onload = function(ev) {
     imageDataUrl = ev.target.result;
     imageBase64 = ev.target.result.split(',')[1];
     document.getElementById('previewImg').src = ev.target.result;
@@ -512,245 +265,115 @@ function resetImage() {
 
 function resetAll() {
   resetImage();
-  const m = document.getElementById('memo');
+  var m = document.getElementById('memo');
   if (m) m.value = '';
-  const rs = document.getElementById('resultSection');
+  var rs = document.getElementById('resultSection');
   if (rs) rs.classList.remove('show');
-  const hb = document.getElementById('hintBlocks');
+  var hb = document.getElementById('hintBlocks');
   if (hb) hb.innerHTML = '';
   currentHintLevel = 0;
   selectLevel(2);
 }
 
 function getLevelPrompt(level) {
-  if (level === 1) return `힌트 강도: 최소\n- 방향과 핵심 아이디어만 1~2문장\n- 답이나 계산과정 절대 포함 금지`;
-  if (level === 2) return `힌트 강도: 단계별\n- 풀이를 3~4단계로 나누어 각 단계에서 무엇을 할지만 안내\n- 계산은 학생이 직접`;
-  if (level === 3) return `힌트 강도: 공식 포함\n- 필요한 핵심 공식/정리를 먼저 정리\n- 상세 단계 안내 (최종 계산은 학생에게)\n- 오개념 있으면 짚어주기`;
+  if (level === 1) return '힌트 강도: 최소\n- 방향과 핵심 아이디어만 1~2문장\n- 답이나 계산과정 절대 포함 금지';
+  if (level === 2) return '힌트 강도: 단계별\n- 풀이를 3~4단계로 나누어 각 단계에서 무엇을 할지만 안내\n- 계산은 학생이 직접';
+  if (level === 3) return '힌트 강도: 공식 포함\n- 필요한 핵심 공식/정리를 먼저 정리\n- 상세 단계 안내 (최종 계산은 학생에게)';
 }
 
 async function submitQuestion() {
   if (!imageBase64) { alert('문제 사진을 먼저 올려주세요.'); return; }
-  const memo = document.getElementById('memo').value.trim();
-  const btn = document.getElementById('submitBtn');
+  var memo = document.getElementById('memo').value.trim();
+  var btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.classList.add('loading');
   currentHintLevel = selectedLevel;
 
-  const result = document.getElementById('resultSection');
-  const blocks = document.getElementById('hintBlocks');
-  blocks.innerHTML = `
-    <div class="skel-block"><div class="skel-line" style="width:35%"></div><div class="skel-line"></div><div class="skel-line"></div></div>
-    <div class="skel-block"><div class="skel-line" style="width:28%"></div><div class="skel-line"></div></div>
-  `;
+  var result = document.getElementById('resultSection');
+  var blocks = document.getElementById('hintBlocks');
+  blocks.innerHTML = '<div class="skel-block"><div class="skel-line" style="width:35%"></div><div class="skel-line"></div><div class="skel-line"></div></div>';
   result.classList.add('show');
-  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  const badgeTexts = {1:'방향 힌트', 2:'단계별 힌트', 3:'공식 포함 힌트'};
-  const badgeClasses = {1:'badge-1', 2:'badge-2', 3:'badge-3'};
-  const badge = document.getElementById('resultBadge');
-  badge.textContent = badgeTexts[selectedLevel];
-  badge.className = `result-badge ${badgeClasses[selectedLevel]}`;
+  var badgeTexts = {1:'방향 힌트', 2:'단계별 힌트', 3:'공식 포함 힌트'};
+  var badgeClasses = {1:'badge-1', 2:'badge-2', 3:'badge-3'};
+  document.getElementById('resultBadge').textContent = badgeTexts[selectedLevel];
+  document.getElementById('resultBadge').className = 'result-badge ' + badgeClasses[selectedLevel];
 
-  const ts = Date.now();
   try {
-    const hints = await callHintAPI(imageBase64, memo, selectedLevel);
+    var hints = await callHintAPI(imageBase64, memo, selectedLevel);
     renderHints(hints);
     document.getElementById('moreBtn').style.display = selectedLevel < 3 ? 'block' : 'none';
-
-    // 로그 저장
-    await saveLog({
-      ts, student: currentStudent,
-      memo: memo || '',
-      maxLevel: selectedLevel,
-      thumbUrl: imageDataUrl ? imageDataUrl.substring(0, 200) : '',
-      hintCount: 1
-    });
   } catch(e) {
-    blocks.innerHTML = `<div class="hint-block" data-step="1"><div class="hint-step">오류</div><div class="hint-text">힌트 생성 중 오류가 발생했어요.\n다시 시도해주세요.\n\n${e.message}</div></div>`;
+    blocks.innerHTML = '<div class="hint-block" data-step="1"><div class="hint-step">오류</div><div class="hint-text">힌트 생성 중 오류가 발생했어요.\n\n' + e.message + '</div></div>';
   }
   btn.disabled = false; btn.classList.remove('loading');
 }
 
 async function callHintAPI(b64, memo, level) {
-  const response = await fetch("https://restless-queen-374b.yimdw0330.workers.dev", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+  var response = await fetch(WORKERS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
+      model: 'claude-sonnet-4-20250514',
       max_tokens: 1000,
       messages: [{
-        role: "user",
+        role: 'user',
         content: [
-          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64 } },
-          { type: "text", text: `학생이 수학 문제를 풀다가 막혔습니다.\n${memo ? `학생 메모: "${memo}"` : ''}\n\n${getLevelPrompt(level)}\n\nJSON 배열로만 응답. 각 항목: {"step":숫자,"title":"단계제목(10자이내)","content":"내용"}\n마크다운, 코드블록 없이 JSON만 출력.` }
+          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } },
+          { type: 'text', text: '학생이 수학 문제를 풀다가 막혔습니다.\n' + (memo ? '학생 메모: "' + memo + '"\n\n' : '') + getLevelPrompt(level) + '\n\nJSON 배열로만 응답. 각 항목: {"step":숫자,"title":"단계제목(10자이내)","content":"내용"}\n마크다운, 코드블록 없이 JSON만 출력.' }
         ]
       }]
     })
   });
-  const data = await response.json();
-  const raw = data.content.map(c => c.text||'').join('');
-  return JSON.parse(raw.replace(/```json|```/g,'').trim());
+
+  if (!response.ok) {
+    throw new Error('서버 오류: ' + response.status);
+  }
+
+  var data = await response.json();
+
+  if (data.error) {
+    throw new Error(data.error.message || JSON.stringify(data.error));
+  }
+
+  if (!data.content || !Array.isArray(data.content)) {
+    throw new Error('응답 오류: ' + JSON.stringify(data).substring(0, 200));
+  }
+
+  var raw = data.content.map(function(c) { return c.text || ''; }).join('');
+  var cleaned = raw.replace(/```json|```/g, '').trim();
+  return JSON.parse(cleaned);
 }
 
 function renderHints(hints) {
-  const blocks = document.getElementById('hintBlocks');
+  var blocks = document.getElementById('hintBlocks');
   blocks.innerHTML = '';
-  hints.forEach((h, i) => {
-    const div = document.createElement('div');
+  hints.forEach(function(h, i) {
+    var div = document.createElement('div');
     div.className = 'hint-block';
     div.dataset.step = h.step || (i+1);
-    div.style.animationDelay = (i*0.08)+'s';
-    div.innerHTML = `<div class="hint-step">STEP ${h.step||(i+1)} · ${h.title}</div><div class="hint-text">${h.content}</div>`;
+    div.innerHTML = '<div class="hint-step">STEP ' + (h.step||(i+1)) + ' · ' + h.title + '</div><div class="hint-text">' + h.content + '</div>';
     blocks.appendChild(div);
   });
 }
 
 async function requestMore() {
-  const nextLevel = Math.min(currentHintLevel+1, 3);
+  var nextLevel = Math.min(currentHintLevel+1, 3);
   currentHintLevel = nextLevel;
-  const moreBtn = document.getElementById('moreBtn');
+  var moreBtn = document.getElementById('moreBtn');
   moreBtn.textContent = '불러오는 중...'; moreBtn.disabled = true;
-  const badgeTexts={1:'방향 힌트',2:'단계별 힌트',3:'공식 포함 힌트'};
-  const badgeClasses={1:'badge-1',2:'badge-2',3:'badge-3'};
+  var badgeTexts = {1:'방향 힌트', 2:'단계별 힌트', 3:'공식 포함 힌트'};
+  var badgeClasses = {1:'badge-1', 2:'badge-2', 3:'badge-3'};
   document.getElementById('resultBadge').textContent = badgeTexts[nextLevel];
-  document.getElementById('resultBadge').className = `result-badge ${badgeClasses[nextLevel]}`;
+  document.getElementById('resultBadge').className = 'result-badge ' + badgeClasses[nextLevel];
   try {
-    const hints = await callHintAPI(imageBase64, document.getElementById('memo').value.trim(), nextLevel);
+    var hints = await callHintAPI(imageBase64, document.getElementById('memo').value.trim(), nextLevel);
     renderHints(hints);
     if (nextLevel >= 3) { moreBtn.style.display = 'none'; }
     else { moreBtn.textContent = '💡 더 자세한 힌트 받기'; moreBtn.disabled = false; }
-  } catch(e) { moreBtn.textContent = '💡 더 자세한 힌트 받기'; moreBtn.disabled = false; }
-}
-
-// drag & drop
-const zone = document.getElementById('uploadZone');
-if (zone) {
-  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-  zone.addEventListener('drop', e => {
-    e.preventDefault(); zone.classList.remove('drag-over');
-    const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        imageDataUrl = ev.target.result;
-        imageBase64 = ev.target.result.split(',')[1];
-        document.getElementById('previewImg').src = ev.target.result;
-        zone.style.display = 'none';
-        document.getElementById('previewWrap').style.display = 'block';
-      };
-      reader.readAsDataURL(file);
-    }
-  });
-}
-
-// ══════════════════════════════════════════
-//  TEACHER DASHBOARD
-// ══════════════════════════════════════════
-async function renderDashboard() {
-  const container = document.getElementById('dashboardMain');
-  container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">데이터 불러오는 중...</div>`;
-
-  const logs = await loadAllLogs();
-
-  if (logs.length === 0) {
-    container.innerHTML = `
-      <div class="empty-dash">
-        <div class="ei">📭</div>
-        <p>아직 학생 활동 기록이 없습니다.<br>학생들이 힌트를 요청하면 여기에 표시됩니다.</p>
-        <p style="margin-top:12px;font-size:0.78rem">학원 코드 <strong style="color:var(--accent)">${ACADEMY_CODE}</strong> 를 학생들에게 알려주세요</p>
-      </div>`;
-    return;
+  } catch(e) {
+    moreBtn.textContent = '💡 더 자세한 힌트 받기'; moreBtn.disabled = false;
+    alert('오류: ' + e.message);
   }
-
-  // 통계 계산
-  const studentMap = {};
-  logs.forEach(log => {
-    if (!studentMap[log.student]) studentMap[log.student] = { name: log.student, total: 0, maxLevel: 0, lastTs: 0, logs: [] };
-    const s = studentMap[log.student];
-    s.total++;
-    s.maxLevel = Math.max(s.maxLevel, log.maxLevel || 1);
-    s.lastTs = Math.max(s.lastTs, log.ts);
-    s.logs.push(log);
-  });
-  const students = Object.values(studentMap).sort((a,b) => b.total - a.total);
-  const highDep = students.filter(s => s.maxLevel >= 3).length;
-  const todayLogs = logs.filter(l => Date.now() - l.ts < 86400000);
-
-  function timeAgo(ts) {
-    const d = Math.floor((Date.now()-ts)/1000);
-    if (d < 60) return '방금';
-    if (d < 3600) return Math.floor(d/60)+'분 전';
-    if (d < 86400) return Math.floor(d/3600)+'시간 전';
-    return Math.floor(d/86400)+'일 전';
-  }
-
-  function depClass(ml) {
-    if (ml <= 1) return 'dep-low';
-    if (ml === 2) return 'dep-mid';
-    return 'dep-high';
-  }
-
-  container.innerHTML = `
-    <!-- 요약 통계 -->
-    <div class="dash-summary">
-      <div class="stat-card"><div class="stat-label">전체 학생</div><div class="stat-value c-accent">${students.length}</div></div>
-      <div class="stat-card"><div class="stat-label">총 힌트 요청</div><div class="stat-value c-accent2">${logs.length}</div></div>
-      <div class="stat-card"><div class="stat-label">오늘 요청</div><div class="stat-value c-accent3">${todayLogs.length}</div></div>
-      <div class="stat-card"><div class="stat-label">공식까지 요청</div><div class="stat-value c-danger">${highDep}</div></div>
-    </div>
-
-    <!-- 학생별 현황 -->
-    <div class="dash-section-title">학생별 현황</div>
-    <div class="dash-card">
-      <table class="student-table">
-        <thead>
-          <tr>
-            <th>이름</th>
-            <th>힌트 요청</th>
-            <th>최대 힌트 단계</th>
-            <th>마지막 활동</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${students.map(s => {
-            const depPct = ((s.maxLevel-1)/2)*100;
-            const isRecent = Date.now()-s.lastTs < 86400000;
-            return `<tr>
-              <td><span class="activity-dot ${isRecent?'':'old'}"></span>${s.name}</td>
-              <td>${s.total}회</td>
-              <td>
-                <div class="dep-bar-wrap">
-                  <div class="dep-bar"><div class="dep-fill ${depClass(s.maxLevel)}" style="width:${depPct}%"></div></div>
-                  <span class="dep-label">Lv${s.maxLevel}</span>
-                  ${s.maxLevel >= 3 ? '<span class="badge-warn">주의</span>' : ''}
-                </div>
-              </td>
-              <td style="color:var(--muted)">${timeAgo(s.lastTs)}</td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 최근 활동 -->
-    <div class="dash-section-title">최근 힌트 요청 기록</div>
-    <div class="log-list">
-      ${logs.slice(0, 20).map(log => {
-        const lvClass = ['','lv1','lv2','lv3'][log.maxLevel||1];
-        const lvLabel = ['','방향','단계별','공식포함'][log.maxLevel||1];
-        const thumbHtml = log.thumbUrl
-          ? `<img class="log-thumb" src="${log.thumbUrl}..." alt="">`
-          : `<div class="log-thumb-placeholder">📄</div>`;
-        return `<div class="log-item">
-          ${thumbHtml}
-          <div class="log-info">
-            <div class="log-name">${log.student} <span class="log-level ${lvClass}">${lvLabel}</span></div>
-            <div class="log-meta">${timeAgo(log.ts)}${log.memo ? ' · "' + log.memo.substring(0,40) + (log.memo.length>40?'...':'') + '"' : ''}</div>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>
-  `;
 }
 </script>
 </body>
